@@ -36,8 +36,8 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
       (function () {
         const root = document.documentElement;
         const stored =
-          typeof localStorage !== 'undefined'
-            ? localStorage.getItem('theme')
+          typeof sessionStorage !== 'undefined'
+            ? sessionStorage.getItem('theme')
             : null;
         const theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
 
@@ -183,7 +183,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
     <script is:inline>
       (() => {
         const getLanguage = () =>
-          localStorage.getItem('language') === 'en' ? 'en' : 'de';
+          sessionStorage.getItem('language') === 'en' ? 'en' : 'de';
 
         const applyLanguage = (language) => {
           document.documentElement.lang = language;
@@ -206,7 +206,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
           if (event.target.closest('#language-toggle')) {
             const language = getLanguage() === 'en' ? 'de' : 'en';
-            localStorage.setItem('language', language);
+            sessionStorage.setItem('language', language);
             applyLanguage(language);
           }
 
