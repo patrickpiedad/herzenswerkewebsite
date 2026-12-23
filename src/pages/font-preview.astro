@@ -1,5 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '@fontsource/bad-script/400.css';
+import '@fontsource/caveat/400.css';
+import '@fontsource/caveat/500.css';
+import '@fontsource/courgette/400.css';
+import '@fontsource/dancing-script/400.css';
+import '@fontsource/dancing-script/500.css';
+import '@fontsource/handlee/400.css';
+import '@fontsource/kalam/300.css';
+import '@fontsource/kalam/400.css';
+import '@fontsource/marck-script/400.css';
+import '@fontsource/patrick-hand/400.css';
+import '@fontsource/satisfy/400.css';
 
 const fontOptions = [
   { name: 'Caveat', className: 'font-caveat', note: 'Relaxed and expressive', noteDe: 'Locker und ausdrucksstark' },
@@ -18,7 +30,6 @@ const fontOptions = [
 <Layout
   title="Font Preview — Herzens Werke"
   titleDe="Schriftvorschau — Herzens Werke"
-  loadFontPreview
 >
   <div class="container mx-auto max-w-5xl px-6 py-16 sm:py-20">
     <p class="mb-4 text-sm font-light uppercase tracking-[0.2em] text-accent">
@@ -55,9 +66,9 @@ const fontOptions = [
 
     <p class="mt-8 text-sm leading-6 font-light text-muted">
       <span
-        data-en="The samples use online Google Fonts, so connect to the internet when viewing this page."
-        data-de="Die Beispiele nutzen Google Fonts. Zum Anzeigen der Schriftarten brauchst du eine Internetverbindung."
-      >The samples use online Google Fonts, so connect to the internet when viewing this page.</span>
+        data-en="The samples use fonts served directly from this website."
+        data-de="Die Schriftdateien der Beispiele werden direkt von dieser Website geladen."
+      >The samples use fonts served directly from this website.</span>
     </p>
   </div>
 </Layout>
