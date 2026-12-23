@@ -43,7 +43,7 @@
       root.classList.toggle('dark', next === 'dark');
       root.classList.toggle('light', next === 'light');
       root.style.colorScheme = next;
-      localStorage.setItem('theme', next);
+      sessionStorage.setItem('theme', next);
     });
   }
 
@@ -59,11 +59,11 @@
   }
 
   document.addEventListener('astro:after-swap', () => {
-    applyTheme(document.documentElement, localStorage.getItem('theme'));
+    applyTheme(document.documentElement, sessionStorage.getItem('theme'));
     setupThemeToggle();
   });
 
   document.addEventListener('astro:before-swap', (ev) => {
-    applyTheme(ev.newDocument.documentElement, localStorage.getItem('theme'));
+    applyTheme(ev.newDocument.documentElement, sessionStorage.getItem('theme'));
   });
 </script>

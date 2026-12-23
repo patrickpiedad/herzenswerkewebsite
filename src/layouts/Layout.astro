@@ -1,16 +1,20 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import '@fontsource/geist/300.css';
+import '@fontsource/geist/400.css';
+import '@fontsource/geist/500.css';
+import '@fontsource/shadows-into-light/400.css';
 import '../styles/global.css';
 import path from 'path';
 
 interface Props {
   title: string;
   titleDe?: string;
-  loadFontPreview?: boolean;
+  noindex?: boolean;
 }
 
-const { title, titleDe = title, loadFontPreview = false } = Astro.props;
+const { title, titleDe = title, noindex = false } = Astro.props;
 const { BASE_URL } = import.meta.env;
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
@@ -26,36 +30,21 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
       type="image/svg+xml"
       href={path.join(BASE_URL, 'favicon.svg')}
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Shadows+Into+Light&display=swap"
-      rel="stylesheet"
-    />
-    {
-      loadFontPreview && (
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Caveat:wght@400;500&family=Courgette&family=Dancing+Script:wght@400;500&family=Handlee&family=Kalam:wght@300;400&family=Marck+Script&family=Patrick+Hand&family=Satisfy&display=swap"
-          rel="stylesheet"
-        />
-      )
-    }
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <script is:inline>
       // Dark-first theme init — respect stored preference, else default dark
       (function () {
         const root = document.documentElement;
         const stored =
-          typeof localStorage !== 'undefined'
-            ? localStorage.getItem('theme')
+          typeof sessionStorage !== 'undefined'
+            ? sessionStorage.getItem('theme')
             : null;
         const theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
 
         root.classList.toggle('dark', theme === 'dark');
         root.classList.toggle('light', theme === 'light');
         root.style.colorScheme = theme;
-        if (typeof localStorage !== 'undefined') {
-          localStorage.setItem('theme', theme);
-        }
+        // Only persist a choice after the visitor explicitly changes the theme.
       })();
     </script>
     <ClientRouter />
@@ -168,12 +157,33 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
           &copy; {new Date().getFullYear()}{' '}
           <span data-en="Herzens Werke" data-de="Herzens Werke">Herzens Werke</span>
         </p>
+        <nav
+          class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2"
+          aria-label="Rechtliche Informationen"
+          data-en-label="Legal information"
+          data-de-label="Rechtliche Informationen"
+        >
+          <a
+            href={path.join(BASE_URL, 'impressum')}
+            class="underline underline-offset-4 transition-colors hover:text-accent"
+            aria-current={currentPath === '/impressum' ? 'page' : undefined}
+          >
+            <span data-en="Legal notice" data-de="Impressum">Impressum</span>
+          </a>
+          <a
+            href={path.join(BASE_URL, 'datenschutz')}
+            class="underline underline-offset-4 transition-colors hover:text-accent"
+            aria-current={currentPath === '/datenschutz' ? 'page' : undefined}
+          >
+            <span data-en="Privacy notice" data-de="Datenschutzerklärung">Datenschutzerklärung</span>
+          </a>
+        </nav>
       </div>
     </footer>
     <script is:inline>
       (() => {
         const getLanguage = () =>
-          localStorage.getItem('language') === 'en' ? 'en' : 'de';
+          sessionStorage.getItem('language') === 'en' ? 'en' : 'de';
 
         const applyLanguage = (language) => {
           document.documentElement.lang = language;
@@ -196,7 +206,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
           if (event.target.closest('#language-toggle')) {
             const language = getLanguage() === 'en' ? 'de' : 'en';
-            localStorage.setItem('language', language);
+            sessionStorage.setItem('language', language);
             applyLanguage(language);
           }
 

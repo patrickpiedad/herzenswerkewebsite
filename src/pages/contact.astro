@@ -113,6 +113,12 @@ import Layout from '../layouts/Layout.astro';
               data-de-placeholder="Was stellst du dir vor? Nenne gern Anlass, Farben, Stil oder andere Details."
               required></textarea>
           </label>
+          <p class="text-sm leading-6 font-light text-muted">
+            <span data-en="Information about processing your data is in the" data-de="Informationen zur Verarbeitung deiner Daten findest du in der">Informationen zur Verarbeitung deiner Daten findest du in der</span>{' '}
+            <a href="/datenschutz/" class="text-accent underline underline-offset-4">
+              <span data-en="privacy notice" data-de="Datenschutzerklärung">Datenschutzerklärung</span>
+            </a>.
+          </p>
           <button
             class="inline-flex items-center gap-2 border border-accent bg-accent px-6 py-3 text-sm tracking-wide text-on-accent transition-opacity hover:opacity-85"
             type="submit"
