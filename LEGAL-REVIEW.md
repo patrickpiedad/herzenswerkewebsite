@@ -4,13 +4,12 @@ Both legal routes remain marked as drafts and noindex. Do not remove the notice/
 
 ## Confirmed facts
 
-- Herzens Werke is a registered business operated by Theresa Piedad. The approved location shown in these drafts is 93083 Obertraubling, Deutschland.
+- Herzens Werke is a registered business operated by Theresa Piedad. The owner-approved full address is Glockenbecherring 2, 93083 Obertraubling, Deutschland; the drafts now include it.
 - Use only the existing Gmail contact address and website contact form. Netlify provides hosting/forms; Gmail provides email.
 - No analytics, visitor tracking, advertising integrations, additional integrations or automated decisions/profiling operated by Herzens Werke. Netlify's own anti-spam screening still applies to forms. No payment or checkout changes.
 
 ## Outstanding publication blockers
 
-- The city and postal code alone are not a complete serviceable provider address under § 5(1) no. 1 DDG. Obtain explicit owner approval for a lawful complete address before publishing. Do not invent or independently source a street address.
 - Confirm the legal form, possible register/representation obligations, and whether § 5(1) no. 6 DDG requires a VAT identification number or Wirtschafts-Identifikationsnummer. Do not substitute or publish a private Steuernummer. No identifier value has been entered. Confirm prompt contact via Gmail and the web form, and assess further consumer information requirements according to the actual way orders are concluded.
 - Confirm whether an appointed data protection officer or additional controller details are legally required.
 - Netlify's DPA is incorporated in its terms according to its public GDPR information. Verify the actual account agreement, processor/subprocessor scope, location of processing, and access/security settings. Netlify Forms stores submissions and uses Akismet spam screening by default; confirm data recipients and notifications, including any native notification mail delivery provider. The site's source includes a honeypot, not a CAPTCHA or third-party tracking code. Verify deployed configuration without submitting any messages until authorized.
